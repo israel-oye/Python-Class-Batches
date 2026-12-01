@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Student</title>
+    <style>
+        form{
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h1>Create Student</h1>
+
+    <form action="" method="post">
+        <input type="text" name="first_name" id="">
+        <input type="text" name="last_name" id="">
+        <input type="number" name="age" id="">
+        <select name="grade" id="">
+            <option value="100 Level">100</option>
+            <option value="200 Level">200</option>
+            <option value="300 Level">300</option>
+            <option value="400 Level">400</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script type="text/javascript">
+        let form = document.querySelector('form');
+        const endpointURL = "http://127.0.0.1:8000/api/students";
+
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+            let formInputs = document.querySelectorAll('input');
+
+            let firstName = formInputs[0].value;
+            let lastName = formInputs[1].value;
+            let age = Number.parseInt(formInputs[2].value);
+            let grade = document.querySelector('select').selectedOptions[0].value;
+
+            let payload = {
+                "first_name": firstName,
+                "last_name": lastName,
+                "age": age,
+                "grade": grade
+            };
+
+            fetch(
+                endpointURL, 
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                }
+            )
+            .then((res)=> res.json())
+            .then((data)=>{
+                console.log(data);
+                alert(data);
+            });
+
+        });
+    </script>
+</body>
+</html>
