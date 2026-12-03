@@ -1,0 +1,6 @@
+f = open("Folder/file.txt")
+file_content = f.read()
+print(file_content)
+print(len(file_content))
+print(file_content.split())
+f.close()
