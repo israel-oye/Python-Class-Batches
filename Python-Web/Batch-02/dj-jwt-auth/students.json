@@ -1,0 +1,47 @@
+[
+    {
+        "id": "d8bb9b79-dace-4f78-bc68-ad8be3fed838",
+        "first_name": "Beta",
+        "last_name": "Dominus",
+        "age": 16,
+        "grade": "100 Level",
+        "date_joined": "2026-11-30T15:56:22.990601Z",
+        "teacher_id": null
+    },
+    {
+        "id": "eeac69eb-cedf-45fe-a1a8-e5ca9853231f",
+        "first_name": "Alpha",
+        "last_name": "Maximus",
+        "age": 21,
+        "grade": "400 Level",
+        "date_joined": "2026-11-30T15:55:55.689063Z",
+        "teacher_id": null
+    },
+    {
+        "id": "6fc62042-41aa-4aff-8eb4-01126c2e1e24",
+        "first_name": "Fawaz",
+        "last_name": "Abdullah",
+        "age": 20,
+        "grade": "300 Level",
+        "date_joined": "2026-12-01T15:59:13.351804Z",
+        "teacher_id": null
+    },
+    {
+        "id": "f544aee8-e28b-4bce-884a-89d874f81424",
+        "first_name": "Abdulafeez",
+        "last_name": "Badmus",
+        "age": 19,
+        "grade": "200 Level",
+        "date_joined": "2026-12-02T15:29:29.543054Z",
+        "teacher_id": "9329ac9f-16b8-45e6-8997-9e83300d33ef"
+    },
+    {
+        "id": "ea9cdb70-8c55-49c8-89ec-e3377e258335",
+        "first_name": "Sobowale",
+        "last_name": "Jamiu",
+        "age": 19,
+        "grade": "400 Level",
+        "date_joined": "2026-12-03T14:41:50.702038Z",
+        "teacher_id": "9329ac9f-16b8-45e6-8997-9e83300d33ef"
+    }
+]
