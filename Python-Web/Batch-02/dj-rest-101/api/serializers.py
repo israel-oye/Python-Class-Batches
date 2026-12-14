@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from api.models import GradeChoices, Student
+from api.models import Course, GradeChoices, Student, Teacher
 
 
 class StudentCreateSerializer(serializers.Serializer):
@@ -15,10 +15,27 @@ class StudentCreateSerializer(serializers.Serializer):
         return value
 
     def create(self, validated_data):
+        print(validated_data)
         return Student.objects.create(**validated_data)
 
 
 class StudentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Student
+        fields = '__all__'
+
+
+class TeacherSerializer(serializers.ModelSerializer):
+    students = StudentSerializer(many=True, read_only=True)
+    class Meta:
+        model = Teacher
+        fields = '__all__'
+
+
+class CourseSerializer(serializers.ModelSerializer):
+    # students = serializers.StringRelatedField(many=True)
+    students = StudentSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Course
         fields = '__all__'
